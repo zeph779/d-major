@@ -46,7 +46,14 @@ with it.
 
 ## Component tokens
 
-The Component collection starts empty. Naming and when to add one: `token_conventions`
+The Component collection holds one set, `control`: 16 tokens under `control/base/…`.
+
+| Variant | States | Elements |
+|---|---|---|
+| `unchecked` | `default`, `hover`, `pressed`, `disabled` | `background`, `border` |
+| `checked` | `default`, `hover`, `pressed`, `disabled` | `background`, `ink` |
+
+Checkbox, radio and switch share it: reuse these before adding any. Naming and when to add one: `token_conventions`
 § Component names and § Adding a token.
 
 **Components bind `background/structure/*`, never `background/surface/*`.** Surface is the page
@@ -125,6 +132,14 @@ Each rule, and the question it raises for every new component.
   that stops partway round the curve.
 - **Icon and label rows centre on the cross axis.**
 - **Interactive targets are at least 24×24** (`docs/design/accessibility.md`).
+
+## About the designer
+
+- **Role**: product designer, new to design system work. Explain system terms as they come up.
+- **Platforms**: web.
+- **First component**: radio.
+- **How to challenge them**: gently, with lots of explanation. Say why each question matters and
+  give examples. Still ask for their reasons.
 
 ---
 
