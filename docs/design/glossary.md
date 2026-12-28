@@ -17,6 +17,9 @@ if that differs.
 
 | Term | Means | Also called |
 |---|---|---|
+| **Option** | One choice in a list the person picks from, such as a radio group or a dropdown list | |
+| **Radio option** | The component for one choice in a radio group: the circle and its label | Radio, radio button |
+| **Radio group** | A question and its radio options, where only one can be selected | Radio buttons |
 
 # Part 2 · Kit terms
 
