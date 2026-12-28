@@ -1,7 +1,7 @@
 ---
 id: radio-option
 name: Radio option
-version: 0.1.0
+version: 0.1.1
 format: 2
 lifecycle: backlog
 tier: core
@@ -63,31 +63,39 @@ and pick exactly one.
 * F8: When the label wraps, the circle aligns with its first line.
 * F9: The label may contain a link.
 * F10: The person can't select a disabled radio option.
+* F11: Selecting another radio option in the group unselects this one, even when it is disabled.
+* F12: A radio option with a hidden label can't contain a link.
 
 ## States
 
 * S1: Every state exists for both selected and unselected.
 * S2: Default: at rest.
-* S3: Hover: the pointer is over the circle, the label or the space between them.
-* S4: Pressed: the pointer is held down on the circle, the label or the space between them.
+* S3: Hover: the pointer is over the circle, the label or the space between them, except on the
+  link. Never when disabled.
+* S4: Pressed: the pointer is held down on the circle, the label or the space between them, except
+  on the link. Never when disabled.
 * S5: Focus: the radio option has keyboard focus.
 * S6: Disabled (F10).
 * S7: In a disabled radio option, the link keeps its enabled appearance.
 
 ## Behaviour
 
-* B1: Clicking the circle, the label or the space between them activates the radio option.
+* B1: Clicking the circle, the label or the space between them, except on the link, activates an
+  enabled radio option.
 * B2: Clicking the link follows it and leaves the selection unchanged.
 * B3: The link still works when the radio option is disabled.
-* B4: The dot fades in when the radio option is selected and out when it is unselected.
-* B5: The circle's colour fades between its selected and unselected treatments.
-* B6: Under reduced motion, a selection change jumps straight to the end state.
+* B4: The link is its own Tab stop.
+* B5: Arrow keys move between radio options and skip links.
+* B6: The dot fades in when the radio option is selected and out when it is unselected.
+* B7: The circle's colour fades between its selected and unselected treatments.
+* B8: Under reduced motion, a selection change jumps straight to the end state.
 
 ## Content
 
 ## Accessibility
 
 * A1: The dot is decorative and hidden from assistive technology.
+* A2: The radio option's accessible name is the whole label, including the link's text.
 
 ## Integration
 
@@ -144,6 +152,10 @@ For the Radio group CRD to settle:
 * 2026-12-28: B3: the link can explain why the option is unavailable.
 * 2026-12-28: F6: the circles line up down a list.
 * 2026-12-28: F5: the same radio option works in tables and selectable cards.
+* 2026-12-28: F11: nobody gets stuck with an unavailable answer. To lock an answer, disable the
+  whole group.
+* 2026-12-28: F12: keyboard users would land on a link nobody can see.
+* 2026-12-28: A2: arrow keys skip links (B5), so the name is how people learn there is one.
 * 2026-12-28: S4: shows the click or tap registered, which matters most on touch, where there is
   no hover.
 * 2026-12-28: Stays `composition: basic` with a link in the label: the link is consumer content.
@@ -177,20 +189,23 @@ For the Radio group CRD to settle:
 **Patterns:**
 
 - **Preselecting:** start with nothing selected, unless there's a real current value or a safe,
-  genuine default. Never preselect a sensitive or risky choice.
+  genuine default. Never guess a sensitive or risky choice.
 - **Hiding the label:** only where the surroundings name the choice, such as a table row or a
-  selectable card. Give it an accessible name that says which one it is.
+  selectable card. The accessible name says which one it is. Any link goes in the row or card
+  (F12).
 
 **Content:**
 
 - Front-loaded and distinct: "Email" and "Post", not "Contact me by email" and "Contact me by
   post". Don't repeat the group label.
 - Options never overlap: "18 to 24" and "25 to 34", not "18 to 25" and "25 to 34".
-- Offer a way out where it's a valid answer: "None", "Other" or "Prefer not to say".
-- Links say where they go: "See express prices", not "Learn more".
+- Offer a way out where it's a valid answer: "None", "Other" or "Prefer not to say". People can't
+  get back to "no answer" once they've chosen (F4).
+- Links are short and say where they go: "See express prices", not "Learn more". Screen readers
+  read them as part of the option (A2).
 
 ## Gotchas
 
-- People can't get back to "no answer" once they've chosen (F4).
+- After a disabled option is unselected, people can't return to it (F10, F11).
 
 ---
