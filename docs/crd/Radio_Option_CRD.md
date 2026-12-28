@@ -1,7 +1,7 @@
 ---
 id: radio-option
 name: Radio option
-version: 0.1.1
+version: 0.1.2
 format: 2
 lifecycle: backlog
 tier: core
@@ -76,7 +76,8 @@ and pick exactly one.
   on the link. Never when disabled.
 * S5: Focus: the radio option has keyboard focus.
 * S6: Disabled (F10).
-* S7: In a disabled radio option, the link keeps its enabled appearance.
+* S7: In a disabled radio option, the link takes the disabled label's colour and keeps its
+  underline.
 
 ## Behaviour
 
@@ -150,6 +151,7 @@ For the Radio group CRD to settle:
   lists.
 * 2026-12-28: F9: a link puts help where people decide.
 * 2026-12-28: B3: the link can explain why the option is unavailable.
+* 2026-12-28: S7: the underline still signals a link, while the colour de-emphasises it.
 * 2026-12-28: F6: the circles line up down a list.
 * 2026-12-28: F5: the same radio option works in tables and selectable cards.
 * 2026-12-28: F11: nobody gets stuck with an unavailable answer. To lock an answer, disable the
