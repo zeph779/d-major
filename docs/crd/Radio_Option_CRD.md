@@ -1,18 +1,18 @@
 ---
 id: radio-option
 name: Radio option
-version: 0.1.2
+version: 0.1.3
 format: 2
-lifecycle: backlog
+lifecycle: active
 tier: core
 composition: basic
 category: forms
 status:
   requirements: complete
-  design_specs: not_started
+  design_specs: in_progress
   implementation: not_started
   docs_guidance: in_progress
-figma:
+figma: https://www.figma.com/design/W1P9CjaG3Lpaovbr5z4kRX/?node-id=2013-103
 docs_site:
 related_crds:
   dependency: []
@@ -144,6 +144,10 @@ For the Radio group CRD to settle:
 
 | Property | Type | Default | Options | Description |
 |---|---|---|---|---|
+| value | Variant | unselected | unselected, selected | |
+| state | Variant | default | default, hover, pressed, focus, disabled | Only disabled is a code prop; the rest are interaction states |
+| Show label | Boolean | true | | Never off when the label has a link (F12) |
+| Label | Text | Radio option label | | A link has no property: type it into the label |
 
 ## Design decisions
 
@@ -160,6 +164,9 @@ For the Radio group CRD to settle:
 * 2026-12-28: A2: arrow keys skip links (B5), so the name is how people learn there is one.
 * 2026-12-28: S4: shows the click or tap registered, which matters most on touch, where there is
   no hover.
+* 2026-12-28: The selected circle is filled, with a light dot: it matches Checkbox and the shared
+  control colours already cover it.
+* 2026-12-28: The dot is slightly larger than the concept's, so it needs no new token.
 * 2026-12-28: Stays `composition: basic` with a link in the label: the link is consumer content.
 
 ---
