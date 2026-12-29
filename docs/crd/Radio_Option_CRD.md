@@ -1,7 +1,7 @@
 ---
 id: radio-option
 name: Radio option
-version: 0.2.0
+version: 0.3.0
 format: 2
 lifecycle: active
 tier: core
@@ -11,7 +11,7 @@ status:
   requirements: complete
   design_specs: complete
   implementation: not_started
-  docs_guidance: in_progress
+  docs_guidance: complete
 figma: https://www.figma.com/design/zLT16u2YmL2WRPxXUyz8Pz/?node-id=2013-103
 docs_site:
 related_crds:
@@ -135,6 +135,7 @@ For the Radio group CRD to settle:
 - When an option is hidden: whether the others close the gap, whether that moves, and what
   happens if the hidden option was selected
 - How the group shows its error
+- How a text field appears below a selected option, such as "Other"
 
 ---
 
@@ -205,6 +206,13 @@ For the Radio group CRD to settle:
 - **Hiding the label:** only in table rows and selectable cards, where the surroundings name the
   choice. The accessible name says which one it is. If people need the link, put it in the row or
   card (F12).
+- **Ordering:** use a natural order if there is one, such as size, date or price. Otherwise, put the
+  most common answer first. "Other" and "Prefer not to say" always go last.
+- **Explaining "Other":** when people need to explain, show a labelled text field below the option
+  once it's selected.
+- **Unavailable options:** disable an option when people would expect to see it or could make it
+  available, and say why, for example with a link in the label (B3). Leave it out if it can never
+  apply to them.
 
 **Content:**
 
