@@ -1,7 +1,7 @@
 ---
 id: radio-option
 name: Radio option
-version: 0.1.3
+version: 0.1.4
 format: 2
 lifecycle: active
 tier: core
@@ -64,7 +64,7 @@ and pick exactly one.
 * F9: The label may contain a link.
 * F10: The person can't select a disabled radio option.
 * F11: Selecting another radio option in the group unselects this one, even when it is disabled.
-* F12: A radio option with a hidden label can't contain a link.
+* F12: Hiding the label also hides its link.
 
 ## States
 
@@ -85,7 +85,7 @@ and pick exactly one.
   enabled radio option.
 * B2: Clicking the link follows it and leaves the selection unchanged.
 * B3: The link still works when the radio option is disabled.
-* B4: The link is its own Tab stop.
+* B4: The link is its own Tab stop, except when hidden (F12).
 * B5: Arrow keys move between radio options and skip links.
 * B6: The dot fades in when the radio option is selected and out when it is unselected.
 * B7: The circle's colour fades between its selected and unselected treatments.
@@ -146,7 +146,7 @@ For the Radio group CRD to settle:
 |---|---|---|---|---|
 | value | Variant | unselected | unselected, selected | |
 | state | Variant | default | default, hover, pressed, focus, disabled | Only disabled is a code prop; the rest are interaction states |
-| Show label | Boolean | true | | Never off when the label has a link (F12) |
+| Show label | Boolean | true | | |
 | Label | Text | Radio option label | | A link has no property: type it into the label |
 
 ## Design decisions
@@ -160,7 +160,6 @@ For the Radio group CRD to settle:
 * 2026-12-28: F5: the same radio option works in tables and selectable cards.
 * 2026-12-28: F11: nobody gets stuck with an unavailable answer. To lock an answer, disable the
   whole group.
-* 2026-12-28: F12: keyboard users would land on a link nobody can see.
 * 2026-12-28: A2: arrow keys skip links (B5), so the name is how people learn there is one.
 * 2026-12-28: S4: shows the click or tap registered, which matters most on touch, where there is
   no hover.
@@ -168,6 +167,8 @@ For the Radio group CRD to settle:
   control colours already cover it.
 * 2026-12-28: The dot is slightly larger than the concept's, so it needs no new token.
 * 2026-12-28: Stays `composition: basic` with a link in the label: the link is consumer content.
+* 2026-12-29: F12: labels with and without links follow the same rule, and B4 keeps keyboard users
+  from landing on a link nobody can see.
 
 ---
 
@@ -199,9 +200,9 @@ For the Radio group CRD to settle:
 
 - **Preselecting:** start with nothing selected, unless there's a real current value or a safe,
   genuine default. Never guess a sensitive or risky choice.
-- **Hiding the label:** only where the surroundings name the choice, such as a table row or a
-  selectable card. The accessible name says which one it is. Any link goes in the row or card
-  (F12).
+- **Hiding the label:** only in table rows and selectable cards, where the surroundings name the
+  choice. The accessible name says which one it is. If people need the link, put it in the row or
+  card (F12).
 
 **Content:**
 
