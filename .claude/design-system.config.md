@@ -182,8 +182,8 @@ person, then apply. They never auto-apply and never invent one.
 
 | Key | Value | Notes |
 |---|---|---|
-| `org` | Base | A seat that can edit here is needed to write |
-| `component_library` | [CRD DS workflow starter (Copy)](https://www.figma.com/design/W1P9CjaG3Lpaovbr5z4kRX/), key `W1P9CjaG3Lpaovbr5z4kRX` | File name and key |
+| `org` | CFA | A seat that can edit here is needed to write |
+| `component_library` | [CRD DS workflow starter (Copy)](https://www.figma.com/design/zLT16u2YmL2WRPxXUyz8Pz/), key `zLT16u2YmL2WRPxXUyz8Pz` | File name and key |
 | `token_files` | See `design_foundations` § Files | Tiers, keys and modes live with the design facts |
 | `consumers_see_published_only` | Yes | Every token or library change needs `publisher` before anything downstream sees it |
 

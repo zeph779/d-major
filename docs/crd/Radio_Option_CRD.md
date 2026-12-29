@@ -12,12 +12,12 @@ status:
   design_specs: in_progress
   implementation: not_started
   docs_guidance: in_progress
-figma: https://www.figma.com/design/W1P9CjaG3Lpaovbr5z4kRX/?node-id=2013-103
+figma: https://www.figma.com/design/zLT16u2YmL2WRPxXUyz8Pz/?node-id=2013-103
 docs_site:
 related_crds:
   dependency: []
   precedent: []
-last_updated: 2026-12-28
+last_updated: 2026-12-29
 ---
 
 # CRD: Radio option
