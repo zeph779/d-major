@@ -1,7 +1,7 @@
 ---
 id: radio-option
 name: Radio option
-version: 0.1.4
+version: 0.2.0
 format: 2
 lifecycle: active
 tier: core
@@ -9,7 +9,7 @@ composition: basic
 category: forms
 status:
   requirements: complete
-  design_specs: in_progress
+  design_specs: complete
   implementation: not_started
   docs_guidance: in_progress
 figma: https://www.figma.com/design/zLT16u2YmL2WRPxXUyz8Pz/?node-id=2013-103
