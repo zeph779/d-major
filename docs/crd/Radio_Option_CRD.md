@@ -198,8 +198,10 @@ For the Radio group CRD to settle:
 
 **Patterns:**
 
-- **Preselecting:** start with nothing selected, unless there's a real current value or a safe,
-  genuine default. Never guess a sensitive or risky choice.
+- **Preselecting:** start with nothing selected, because a preselected answer is easy to submit
+  without noticing. Two exceptions: show the real answer if there already is one, or start with a
+  default that suits most people and is harmless if missed. Never preselect health, money or consent
+  answers, or the option that costs more.
 - **Hiding the label:** only in table rows and selectable cards, where the surroundings name the
   choice. The accessible name says which one it is. If people need the link, put it in the row or
   card (F12).
